@@ -432,12 +432,15 @@ $(document).ready(function(){initNavTree('Program_8cs_source.html',''); initResi
 <div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>            }</div>
 <div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>            <span class="keywordflow">finally</span></div>
 <div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>            {</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>                roboClerkLogger.WriteLogToFile();</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>            }</div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>            <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>        }</div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    }</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>}</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>                <span class="keywordflow">if</span> (roboClerkLogger.Configured)</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>                {</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>                    roboClerkLogger.WriteLogToFile();</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>                }</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>            }</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>            <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        }</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    }</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>}</div>
 <div class="ttc" id="aRoboClerkTextCore_8cs_html_aabb8d0da9ec8bd3fe63513ef30085e94"><div class="ttname"><a href="RoboClerkTextCore_8cs.html#aabb8d0da9ec8bd3fe63513ef30085e94">IConfiguration</a></div><div class="ttdeci">RoboClerk.Core.Configuration.IConfiguration IConfiguration</div><div class="ttdef"><b>Definition:</b> <a href="RoboClerkTextCore_8cs_source.html#l00012">RoboClerkTextCore.cs:12</a></div></div>
 <div class="ttc" id="aclassRoboClerk_1_1Configuration_1_1ConfigurationBuilder_html_a7731f6aea60f694ccb964648433384a2"><div class="ttname"><a href="classRoboClerk_1_1Configuration_1_1ConfigurationBuilder.html#a7731f6aea60f694ccb964648433384a2">RoboClerk.Configuration.ConfigurationBuilder.Build</a></div><div class="ttdeci">Configuration Build()</div><div class="ttdoc">Builds and returns the final Configuration instance.</div><div class="ttdef"><b>Definition:</b> <a href="Configuration_8cs_source.html#l00555">Configuration.cs:555</a></div></div>
 <div class="ttc" id="aclassRoboClerk_1_1Configuration_1_1ConfigurationBuilder_html_a85a44fbc30bcc886fe68d9c9d53c27b6"><div class="ttname"><a href="classRoboClerk_1_1Configuration_1_1ConfigurationBuilder.html#a85a44fbc30bcc886fe68d9c9d53c27b6">RoboClerk.Configuration.ConfigurationBuilder.WithProjectConfig</a></div><div class="ttdeci">ConfigurationBuilder WithProjectConfig(IFileProviderPlugin fileProvider, string projectConfigPath)</div><div class="ttdoc">Loads the project configuration from the specified file provider and path. This should be called afte...</div><div class="ttdef"><b>Definition:</b> <a href="Configuration_8cs_source.html#l00489">Configuration.cs:489</a></div></div>
