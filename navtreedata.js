@@ -51,7 +51,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "AnnotatedUnitTestsPlugin_8cs.html",
-"classRoboClerk_1_1Redmine_1_1RedmineIssue.html#a350e57197460e2c1b1aef93beb85812d"
+"classRoboClerk_1_1Redmine_1_1RedmineIssue.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

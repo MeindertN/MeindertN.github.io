@@ -4,7 +4,7 @@ var searchData=
   ['identifier_1',['Identifier',['../classRoboClerk_1_1Redmine_1_1RedmineProject.html#a5665a2a925c168771ac13131effbaa15',1,'RoboClerk::Redmine::RedmineProject']]],
   ['inheritmembers_2',['InheritMembers',['../classRoboClerk_1_1Redmine_1_1RedmineProject.html#afdf5fb70038f4d9cece5ab59333b123b',1,'RoboClerk::Redmine::RedmineProject']]],
   ['isfilter_3',['IsFilter',['../classRoboClerk_1_1Redmine_1_1CustomRedmineField.html#a365953d87524061fbff352f54889cd2b',1,'RoboClerk::Redmine::CustomRedmineField']]],
-  ['isprivate_4',['IsPrivate',['../classRoboClerk_1_1Redmine_1_1RedmineIssue.html#ab2d700ae64e99a3edfd54de6b262f315',1,'RoboClerk::Redmine::RedmineIssue']]],
+  ['isprivate_4',['IsPrivate',['../classRoboClerk_1_1Redmine_1_1RedmineIssue.html#a72ec351bfca07db7af01d3df995c539d',1,'RoboClerk::Redmine::RedmineIssue']]],
   ['ispublic_5',['IsPublic',['../classRoboClerk_1_1Redmine_1_1RedmineProject.html#ae3baff3dc678e874eebb7df844e91d17',1,'RoboClerk::Redmine::RedmineProject']]],
   ['isrequired_6',['IsRequired',['../classRoboClerk_1_1Redmine_1_1CustomRedmineField.html#a0f034fd213cf55a0ee2193c975657e0e',1,'RoboClerk::Redmine::CustomRedmineField']]],
   ['issueid_7',['IssueId',['../classRoboClerk_1_1Redmine_1_1Relation.html#abaf6e91f2e0794288c04509e7710eeed',1,'RoboClerk::Redmine::Relation']]],

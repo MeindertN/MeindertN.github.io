@@ -15,18 +15,27 @@ var hierarchy =
     [ "IConfiguration", null, [
       [ "RoboClerk.Configuration.Configuration", "classRoboClerk_1_1Configuration_1_1Configuration.html", null ]
     ] ],
+    [ "IDataSourcePreview", null, [
+      [ "RoboClerk.Redmine.RedmineSLMSPlugin", "classRoboClerk_1_1Redmine_1_1RedmineSLMSPlugin.html", null ]
+    ] ],
+    [ "IDisposable", null, [
+      [ "RoboClerk.Redmine.RestSharpRedmineClient", "classRoboClerk_1_1Redmine_1_1RestSharpRedmineClient.html", null ]
+    ] ],
     [ "RoboClerk.Redmine.IRedmineClient", "interfaceRoboClerk_1_1Redmine_1_1IRedmineClient.html", [
       [ "RoboClerk.Redmine.RestSharpRedmineClient", "classRoboClerk_1_1Redmine_1_1RestSharpRedmineClient.html", null ]
     ] ],
+    [ "RoboClerk.Redmine.IssueCategory", "classRoboClerk_1_1Redmine_1_1IssueCategory.html", null ],
     [ "RoboClerk.Redmine.Parent", "classRoboClerk_1_1Redmine_1_1Parent.html", null ],
     [ "RoboClerk.Redmine.PossibleValue", "classRoboClerk_1_1Redmine_1_1PossibleValue.html", null ],
     [ "RoboClerk.Redmine.Priority", "classRoboClerk_1_1Redmine_1_1Priority.html", null ],
     [ "RoboClerk.Program", "classRoboClerk_1_1Program.html", null ],
     [ "RoboClerk.Redmine.Project", "classRoboClerk_1_1Redmine_1_1Project.html", null ],
     [ "RoboClerk.Redmine.RedmineIssue", "classRoboClerk_1_1Redmine_1_1RedmineIssue.html", null ],
-    [ "RoboClerk.Redmine.RedmineIssues", "classRoboClerk_1_1Redmine_1_1RedmineIssues.html", null ],
+    [ "RoboClerk.Redmine.RedminePage", "classRoboClerk_1_1Redmine_1_1RedminePage.html", [
+      [ "RoboClerk.Redmine.RedmineIssues", "classRoboClerk_1_1Redmine_1_1RedmineIssues.html", null ],
+      [ "RoboClerk.Redmine.RedmineProjects", "classRoboClerk_1_1Redmine_1_1RedmineProjects.html", null ]
+    ] ],
     [ "RoboClerk.Redmine.RedmineProject", "classRoboClerk_1_1Redmine_1_1RedmineProject.html", null ],
-    [ "RoboClerk.Redmine.RedmineProjects", "classRoboClerk_1_1Redmine_1_1RedmineProjects.html", null ],
     [ "RoboClerk.Redmine.RedmineTracker", "classRoboClerk_1_1Redmine_1_1RedmineTracker.html", null ],
     [ "RoboClerk.Redmine.RedmineTrackers", "classRoboClerk_1_1Redmine_1_1RedmineTrackers.html", null ],
     [ "RoboClerk.Redmine.Relation", "classRoboClerk_1_1Redmine_1_1Relation.html", null ],

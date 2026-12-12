@@ -1,5 +1,5 @@
 var interfaceRoboClerk_1_1Redmine_1_1IRedmineClient =
 [
-    [ "CreateRequest", "interfaceRoboClerk_1_1Redmine_1_1IRedmineClient.html#a99c022ef917df33a048f9722436ef77a", null ],
-    [ "GetAsync< T >", "interfaceRoboClerk_1_1Redmine_1_1IRedmineClient.html#ac95b6717975b193fb08a88919bc81696", null ]
+    [ "Configure", "interfaceRoboClerk_1_1Redmine_1_1IRedmineClient.html#af5a2ff48a32a835a5876248b87629f6c", null ],
+    [ "Get< T >", "interfaceRoboClerk_1_1Redmine_1_1IRedmineClient.html#ab98eaee592c41bc56c66b73b7aa5f82f", null ]
 ];

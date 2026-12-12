@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['toplaintext_0',['ToPlainText',['../classRoboClerk_1_1AzureDevOps_1_1HtmlToTextConverter.html#adeb605c8fa7aff2cbf764f911ceb7e27',1,'RoboClerk::AzureDevOps::HtmlToTextConverter']]]
+  ['savedocumentstodisk_0',['SaveDocumentsToDisk',['../classRoboClerk_1_1RoboClerkTextCore.html#a69cb18923a8d8ce04867dc24f31d88c6',1,'RoboClerk::RoboClerkTextCore']]]
 ];

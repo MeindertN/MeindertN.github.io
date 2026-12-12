@@ -1,6 +1,6 @@
 var classRoboClerk_1_1Redmine_1_1RestSharpRedmineClient =
 [
-    [ "RestSharpRedmineClient", "classRoboClerk_1_1Redmine_1_1RestSharpRedmineClient.html#af6ff6779e61275fb605e3a7a07f8692b", null ],
-    [ "CreateRequest", "classRoboClerk_1_1Redmine_1_1RestSharpRedmineClient.html#a695a5cfbd2b3cbbe8c83d7553f78fc6a", null ],
-    [ "GetAsync< T >", "classRoboClerk_1_1Redmine_1_1RestSharpRedmineClient.html#a6be7b34fc5aac858b90a65368b86092f", null ]
+    [ "Configure", "classRoboClerk_1_1Redmine_1_1RestSharpRedmineClient.html#a27888b707164b7ed6a9ce0b52edb870b", null ],
+    [ "Dispose", "classRoboClerk_1_1Redmine_1_1RestSharpRedmineClient.html#a7c6c08bde3542633ede678b959b9b9ff", null ],
+    [ "Get< T >", "classRoboClerk_1_1Redmine_1_1RestSharpRedmineClient.html#a49b9213183b25dba0a0ddcd3edf6f122", null ]
 ];

@@ -6,6 +6,6 @@ var searchData=
   ['delay_3',['Delay',['../classRoboClerk_1_1Redmine_1_1Relation.html#a60e0a46ce4161a334c146244d3f52980',1,'RoboClerk::Redmine::Relation']]],
   ['description_4',['Description',['../classRoboClerk_1_1Redmine_1_1Version.html#a857b066ac5698898366fad0122634511',1,'RoboClerk.Redmine.Version.Description()'],['../classRoboClerk_1_1Redmine_1_1RedmineProject.html#afc16ac19bccbfd1732ed3009df223f68',1,'RoboClerk.Redmine.RedmineProject.Description()'],['../classRoboClerk_1_1Redmine_1_1RedmineTracker.html#a623e5d83d2480d31c68acdbe81ef64b1',1,'RoboClerk.Redmine.RedmineTracker.Description()'],['../classRoboClerk_1_1Redmine_1_1RedmineIssue.html#a2c8989e2c7acdf251587af6cda2d2e99',1,'RoboClerk.Redmine.RedmineIssue.Description()']]],
   ['documents_5',['Documents',['../classRoboClerk_1_1Configuration_1_1Configuration.html#ab0680b931750da1f399a5bb1d87aebb5',1,'RoboClerk::Configuration::Configuration']]],
-  ['doneratio_6',['DoneRatio',['../classRoboClerk_1_1Redmine_1_1RedmineIssue.html#ad3b18e4d8466e00f55dc99ec2e16fd10',1,'RoboClerk::Redmine::RedmineIssue']]],
+  ['doneratio_6',['DoneRatio',['../classRoboClerk_1_1Redmine_1_1RedmineIssue.html#a778102bbefefcdcb9d14c8415ab06030',1,'RoboClerk::Redmine::RedmineIssue']]],
   ['duedate_7',['DueDate',['../classRoboClerk_1_1Redmine_1_1Version.html#af0d891359f0a499556610034fa0f3102',1,'RoboClerk.Redmine.Version.DueDate()'],['../classRoboClerk_1_1Redmine_1_1RedmineIssue.html#a1de0f17a681f89d99d6f81d8e81dff98',1,'RoboClerk.Redmine.RedmineIssue.DueDate()']]]
 ];
