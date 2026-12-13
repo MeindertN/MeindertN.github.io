@@ -168,7 +168,7 @@ $(document).ready(function(){initNavTree('UnitTestFNPlugin_8cs_source.html','');
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            {</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>                logger.Error($<span class="stringliteral">&quot;Error reading configuration file for Unit Test FN plugin: {e.Message}&quot;</span>);</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                logger.Error(e);</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                <span class="keywordflow">throw</span> <span class="keyword">new</span> Exception(<span class="stringliteral">&quot;The Unit Test FN plugin could not read its configuration. Aborting...&quot;</span>);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                <span class="keywordflow">throw</span> <span class="keyword">new</span> Exception(<span class="stringliteral">&quot;The Unit Test FN plugin could not read its configuration. Aborting...&quot;</span>, e);</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            }</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        }</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
