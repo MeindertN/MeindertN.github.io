@@ -156,7 +156,7 @@ $(document).ready(function(){initNavTree('AnnotatedUnitTestsPlugin_8cs_source.ht
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classRoboClerk_1_1AnnotatedUnitTests_1_1AnnotatedUnitTestPlugin.html#a3f03e1da75f977b67ab383ce5fff2231">   67</a></span>        <span class="keyword">public</span> <span class="keyword">override</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classRoboClerk_1_1AnnotatedUnitTests_1_1AnnotatedUnitTestPlugin.html#a3f03e1da75f977b67ab383ce5fff2231">RefreshItems</a>()</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        {</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            ClearAllItems();</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            BeginUnitTestRefresh();</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <span class="comment">// Use the optimized approach: iterate through configurations and their associated files</span></div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            <span class="keywordflow">foreach</span> (var testConfig <span class="keywordflow">in</span> TestConfigurations)</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            {</div>
@@ -378,14 +378,14 @@ $(document).ready(function(){initNavTree('AnnotatedUnitTestsPlugin_8cs_source.ht
 <div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        {</div>
 <div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>            <span class="keywordflow">return</span> lang <span class="keywordflow">switch</span></div>
 <div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>            {</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>                <span class="comment">// C# attributes with optional named args (name_equals) and any expression value</span></div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>                <span class="comment">// Match one C# attribute list at a time so each name and argument belongs to a single @attr.</span></div>
 <div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>                Lang.CSharp =&gt; <span class="stringliteral">@&quot;</span></div>
 <div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span><span class="stringliteral">; pattern 1: method + attribute (no per-arg captures)</span></div>
 <div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span><span class="stringliteral">(</span></div>
 <div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span><span class="stringliteral">  (method_declaration</span></div>
 <div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span><span class="stringliteral">    (attribute_list</span></div>
 <div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span><span class="stringliteral">      (attribute name: (_) @attr_name) @attr</span></div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span><span class="stringliteral">    )+</span></div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span><span class="stringliteral">    )</span></div>
 <div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span><span class="stringliteral">    name: (identifier) @method_name</span></div>
 <div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span><span class="stringliteral">  ) @method_decl</span></div>
 <div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span><span class="stringliteral">)</span></div>
@@ -405,7 +405,7 @@ $(document).ready(function(){initNavTree('AnnotatedUnitTestsPlugin_8cs_source.ht
 <div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="stringliteral">          )</span></div>
 <div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span><span class="stringliteral">        )</span></div>
 <div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="stringliteral">      ) @attr</span></div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span><span class="stringliteral">    )+</span></div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span><span class="stringliteral">    )</span></div>
 <div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span><span class="stringliteral">  ) @method_decl</span></div>
 <div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span><span class="stringliteral">)</span></div>
 <div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span><span class="stringliteral">&quot;</span>,</div>
@@ -692,201 +692,198 @@ $(document).ready(function(){initNavTree('AnnotatedUnitTestsPlugin_8cs_source.ht
 <div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>                unitTest.ItemRevision = File.GetLastWriteTime(fileName).ToString(<span class="stringliteral">&quot;yyyy/MM/dd HH:mm:ss&quot;</span>);</div>
 <div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>            }</div>
 <div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span> </div>
-<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>            <span class="keywordflow">if</span> (unitTests.Exists(x =&gt; x.ItemID == unitTest.ItemID))</div>
-<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>                <span class="keywordflow">throw</span> <span class="keyword">new</span> Exception($<span class="stringliteral">&quot;Duplicate unit test identifier detected in {unitTest.UnitTestFileName} in the annotation starting on line {lineNumber}. Ensure all unit tests have a unique identifier.&quot;</span>);</div>
-<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span> </div>
-<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>            unitTests.Add(unitTest);</div>
-<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>            </div>
-<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>            <span class="keywordflow">if</span> (!<span class="keywordtype">string</span>.IsNullOrEmpty(projectName))</div>
-<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>            {</div>
-<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>                logger.Debug($<span class="stringliteral">&quot;Added unit test &#39;{unitTest.ItemID}&#39; from project &#39;{projectName}&#39; (Language: {GetConfigurationForFile(fileName)?.Language ?? &quot;</span>unknown<span class="stringliteral">&quot;})&quot;</span>);</div>
-<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>            }</div>
-<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>        }</div>
-<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span> </div>
-<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>        <span class="keyword">private</span> <span class="keyword">static</span> <span class="keywordtype">string</span> Unquote(<span class="keywordtype">string</span> s)</div>
-<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span>        {</div>
-<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>            <span class="keywordflow">if</span> (<span class="keywordtype">string</span>.IsNullOrWhiteSpace(s)) <span class="keywordflow">return</span> s;</div>
-<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>            s = s.Trim();</div>
-<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span> </div>
-<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>            <span class="comment">// First, handle string literal prefixes for quoted strings</span></div>
-<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>            <span class="comment">// This needs to happen before quote checking for cases like @&quot;...&quot; or $&quot;...&quot;</span></div>
-<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>            var originalString = s;</div>
-<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>            s = RemoveStringLiteralPrefixes(s);</div>
-<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>            </div>
-<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>            <span class="comment">// Python triple-quoted strings: &quot;&quot;&quot;...&quot;&quot;&quot; or &#39;&#39;&#39;...&#39;&#39;&#39;</span></div>
-<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>            <span class="keywordflow">if</span> (s.Length &gt;= 6 &amp;&amp;</div>
-<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>                ((s.StartsWith(<span class="stringliteral">&quot;\&quot;\&quot;\&quot;&quot;</span>) &amp;&amp; s.EndsWith(<span class="stringliteral">&quot;\&quot;\&quot;\&quot;&quot;</span>)) ||</div>
-<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>                 (s.StartsWith(<span class="stringliteral">&quot;&#39;&#39;&#39;&quot;</span>) &amp;&amp; s.EndsWith(<span class="stringliteral">&quot;&#39;&#39;&#39;&quot;</span>))))</div>
-<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span>            {</div>
-<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>                var inner = s.Substring(3, s.Length - 6);</div>
-<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span>                <span class="keywordflow">return</span> UnescapeCommon(inner);</div>
-<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>            }</div>
-<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span> </div>
-<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>            <span class="comment">// Regular single-, double-quoted, or template literal strings</span></div>
-<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>            <span class="keywordflow">if</span> (s.Length &gt;= 2 &amp;&amp; </div>
-<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>                ((s[0] == <span class="charliteral">&#39;&quot;&#39;</span> &amp;&amp; s[^1] == <span class="charliteral">&#39;&quot;&#39;</span>) || </div>
-<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span>                 (s[0] == <span class="charliteral">&#39;\&#39;&#39;</span> &amp;&amp; s[^1] == <span class="charliteral">&#39;\&#39;&#39;</span>) || </div>
-<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>                 (s[0] == <span class="charliteral">&#39;`&#39;</span> &amp;&amp; s[^1] == <span class="charliteral">&#39;`&#39;</span>)))</div>
-<div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>            {</div>
-<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>                var inner = s.Substring(1, s.Length - 2);</div>
-<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>                <span class="keywordflow">return</span> UnescapeCommon(inner);</div>
-<div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span>            }</div>
-<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span> </div>
-<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span>            <span class="comment">// If no quotes were found after prefix removal, but the original had prefixes,</span></div>
-<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>            <span class="comment">// then this was likely not a string literal - return the original</span></div>
-<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>            <span class="keywordflow">if</span> (!ReferenceEquals(originalString, s))</div>
-<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>            {</div>
-<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>                <span class="keywordflow">return</span> originalString;</div>
-<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>            }</div>
-<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span> </div>
-<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>            <span class="comment">// If it&#39;s not a quoted string, return as-is</span></div>
-<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>            <span class="comment">// This handles parameter names like &quot;test_id&quot; which should not be modified</span></div>
-<div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>            <span class="keywordflow">return</span> s;</div>
-<div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>        }</div>
-<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span> </div>
-<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>        <span class="keyword">private</span> <span class="keyword">static</span> <span class="keywordtype">string</span> RemoveStringLiteralPrefixes(<span class="keywordtype">string</span> s)</div>
-<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>        {</div>
-<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>            <span class="keywordflow">if</span> (<span class="keywordtype">string</span>.IsNullOrEmpty(s)) <span class="keywordflow">return</span> s;</div>
-<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span> </div>
-<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>            <span class="comment">// Handle various string literal prefixes across languages:</span></div>
-<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span>            <span class="comment">// C#: @&quot;...&quot;, $&quot;...&quot;, @$&quot;...&quot;, $@&quot;...</span></div>
-<div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>            <span class="comment">// Python: r&quot;...&quot;, u&quot;...&quot;, f&quot;...&quot;, b&quot;...&quot;, fr&quot;...&quot;, rf&quot;..., etc.</span></div>
-<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span>            <span class="comment">// JavaScript/TypeScript: `...` (template literals don&#39;t have prefixes, but we handle them)</span></div>
-<div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span>            </div>
-<div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span>            <span class="keywordtype">int</span> prefixEnd = 0;</div>
-<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>            <span class="keywordtype">int</span> length = s.Length;</div>
-<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span>            <span class="keywordtype">bool</span> foundQuote = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span> </div>
-<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>            <span class="comment">// First, scan to see if there&#39;s actually a quote character in the string</span></div>
-<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; length; i++)</div>
-<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>            {</div>
-<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>                <span class="keywordflow">if</span> (s[i] == <span class="charliteral">&#39;&quot;&#39;</span> || s[i] == <span class="charliteral">&#39;\&#39;&#39;</span> || s[i] == <span class="charliteral">&#39;`&#39;</span>)</div>
-<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>                {</div>
-<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>                    foundQuote = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span>                }</div>
-<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span>            }</div>
-<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span> </div>
-<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span>            <span class="comment">// If no quote found, this is not a string literal, return as-is</span></div>
-<div class="line"><a id="l00681" name="l00681"></a><span class="lineno">  681</span>            <span class="keywordflow">if</span> (!foundQuote)</div>
-<div class="line"><a id="l00682" name="l00682"></a><span class="lineno">  682</span>            {</div>
-<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span>                <span class="keywordflow">return</span> s;</div>
-<div class="line"><a id="l00684" name="l00684"></a><span class="lineno">  684</span>            }</div>
-<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span> </div>
-<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span>            <span class="comment">// Find the end of any prefix characters before the quote</span></div>
-<div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span>            <span class="keywordflow">while</span> (prefixEnd &lt; length)</div>
-<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span>            {</div>
-<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span>                <span class="keywordtype">char</span> c = s[prefixEnd];</div>
-<div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span>                <span class="keywordflow">if</span> (c == <span class="charliteral">&#39;&quot;&#39;</span> || c == <span class="charliteral">&#39;\&#39;&#39;</span> || c == <span class="charliteral">&#39;`&#39;</span>)</div>
-<div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span>                {</div>
-<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span>                    <span class="comment">// Found the start of the actual string</span></div>
-<div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span>                }</div>
-<div class="line"><a id="l00695" name="l00695"></a><span class="lineno">  695</span>                <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<span class="keywordtype">char</span>.IsLetter(c) || c == <span class="charliteral">&#39;@&#39;</span> || c == <span class="charliteral">&#39;$&#39;</span>)</div>
-<div class="line"><a id="l00696" name="l00696"></a><span class="lineno">  696</span>                {</div>
-<div class="line"><a id="l00697" name="l00697"></a><span class="lineno">  697</span>                    <span class="comment">// This is likely a string prefix character</span></div>
-<div class="line"><a id="l00698" name="l00698"></a><span class="lineno">  698</span>                    prefixEnd++;</div>
-<div class="line"><a id="l00699" name="l00699"></a><span class="lineno">  699</span>                }</div>
-<div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span>                <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span>                {</div>
-<div class="line"><a id="l00702" name="l00702"></a><span class="lineno">  702</span>                    <span class="comment">// Not a recognized prefix character, stop looking</span></div>
-<div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>                }</div>
-<div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span>            }</div>
-<div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span> </div>
-<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>            <span class="comment">// If we found any prefix characters, remove them</span></div>
-<div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span>            <span class="keywordflow">if</span> (prefixEnd &gt; 0 &amp;&amp; prefixEnd &lt; length)</div>
-<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>            {</div>
-<div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span>                <span class="keywordflow">return</span> s.Substring(prefixEnd);</div>
-<div class="line"><a id="l00711" name="l00711"></a><span class="lineno">  711</span>            }</div>
+<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>            AddUniqueUnitTest(unitTest, lineNumber);</div>
+<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>            </div>
+<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>            <span class="keywordflow">if</span> (!<span class="keywordtype">string</span>.IsNullOrEmpty(projectName))</div>
+<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>            {</div>
+<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>                logger.Debug($<span class="stringliteral">&quot;Added unit test &#39;{unitTest.ItemID}&#39; from project &#39;{projectName}&#39; (Language: {GetConfigurationForFile(fileName)?.Language ?? &quot;</span>unknown<span class="stringliteral">&quot;})&quot;</span>);</div>
+<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>            }</div>
+<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>        }</div>
+<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span> </div>
+<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>        <span class="keyword">private</span> <span class="keyword">static</span> <span class="keywordtype">string</span> Unquote(<span class="keywordtype">string</span> s)</div>
+<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>        {</div>
+<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span>            <span class="keywordflow">if</span> (<span class="keywordtype">string</span>.IsNullOrWhiteSpace(s)) <span class="keywordflow">return</span> s;</div>
+<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>            s = s.Trim();</div>
+<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span> </div>
+<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>            <span class="comment">// First, handle string literal prefixes for quoted strings</span></div>
+<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>            <span class="comment">// This needs to happen before quote checking for cases like @&quot;...&quot; or $&quot;...&quot;</span></div>
+<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>            var originalString = s;</div>
+<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>            s = RemoveStringLiteralPrefixes(s);</div>
+<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>            </div>
+<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>            <span class="comment">// Python triple-quoted strings: &quot;&quot;&quot;...&quot;&quot;&quot; or &#39;&#39;&#39;...&#39;&#39;&#39;</span></div>
+<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>            <span class="keywordflow">if</span> (s.Length &gt;= 6 &amp;&amp;</div>
+<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>                ((s.StartsWith(<span class="stringliteral">&quot;\&quot;\&quot;\&quot;&quot;</span>) &amp;&amp; s.EndsWith(<span class="stringliteral">&quot;\&quot;\&quot;\&quot;&quot;</span>)) ||</div>
+<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>                 (s.StartsWith(<span class="stringliteral">&quot;&#39;&#39;&#39;&quot;</span>) &amp;&amp; s.EndsWith(<span class="stringliteral">&quot;&#39;&#39;&#39;&quot;</span>))))</div>
+<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>            {</div>
+<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>                var inner = s.Substring(3, s.Length - 6);</div>
+<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>                <span class="keywordflow">return</span> UnescapeCommon(inner);</div>
+<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span>            }</div>
+<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span> </div>
+<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span>            <span class="comment">// Regular single-, double-quoted, or template literal strings</span></div>
+<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>            <span class="keywordflow">if</span> (s.Length &gt;= 2 &amp;&amp; </div>
+<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>                ((s[0] == <span class="charliteral">&#39;&quot;&#39;</span> &amp;&amp; s[^1] == <span class="charliteral">&#39;&quot;&#39;</span>) || </div>
+<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>                 (s[0] == <span class="charliteral">&#39;\&#39;&#39;</span> &amp;&amp; s[^1] == <span class="charliteral">&#39;\&#39;&#39;</span>) || </div>
+<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>                 (s[0] == <span class="charliteral">&#39;`&#39;</span> &amp;&amp; s[^1] == <span class="charliteral">&#39;`&#39;</span>)))</div>
+<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>            {</div>
+<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span>                var inner = s.Substring(1, s.Length - 2);</div>
+<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>                <span class="keywordflow">return</span> UnescapeCommon(inner);</div>
+<div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>            }</div>
+<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span> </div>
+<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>            <span class="comment">// If no quotes were found after prefix removal, but the original had prefixes,</span></div>
+<div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span>            <span class="comment">// then this was likely not a string literal - return the original</span></div>
+<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span>            <span class="keywordflow">if</span> (!ReferenceEquals(originalString, s))</div>
+<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span>            {</div>
+<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>                <span class="keywordflow">return</span> originalString;</div>
+<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>            }</div>
+<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span> </div>
+<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>            <span class="comment">// If it&#39;s not a quoted string, return as-is</span></div>
+<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>            <span class="comment">// This handles parameter names like &quot;test_id&quot; which should not be modified</span></div>
+<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>            <span class="keywordflow">return</span> s;</div>
+<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>        }</div>
+<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span> </div>
+<div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>        <span class="keyword">private</span> <span class="keyword">static</span> <span class="keywordtype">string</span> RemoveStringLiteralPrefixes(<span class="keywordtype">string</span> s)</div>
+<div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>        {</div>
+<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>            <span class="keywordflow">if</span> (<span class="keywordtype">string</span>.IsNullOrEmpty(s)) <span class="keywordflow">return</span> s;</div>
+<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span> </div>
+<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>            <span class="comment">// Handle various string literal prefixes across languages:</span></div>
+<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>            <span class="comment">// C#: @&quot;...&quot;, $&quot;...&quot;, @$&quot;...&quot;, $@&quot;...</span></div>
+<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>            <span class="comment">// Python: r&quot;...&quot;, u&quot;...&quot;, f&quot;...&quot;, b&quot;...&quot;, fr&quot;...&quot;, rf&quot;..., etc.</span></div>
+<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>            <span class="comment">// JavaScript/TypeScript: `...` (template literals don&#39;t have prefixes, but we handle them)</span></div>
+<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span>            </div>
+<div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>            <span class="keywordtype">int</span> prefixEnd = 0;</div>
+<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span>            <span class="keywordtype">int</span> length = s.Length;</div>
+<div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span>            <span class="keywordtype">bool</span> foundQuote = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span> </div>
+<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>            <span class="comment">// First, scan to see if there&#39;s actually a quote character in the string</span></div>
+<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; length; i++)</div>
+<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span>            {</div>
+<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>                <span class="keywordflow">if</span> (s[i] == <span class="charliteral">&#39;&quot;&#39;</span> || s[i] == <span class="charliteral">&#39;\&#39;&#39;</span> || s[i] == <span class="charliteral">&#39;`&#39;</span>)</div>
+<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>                {</div>
+<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>                    foundQuote = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>                }</div>
+<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>            }</div>
+<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span> </div>
+<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span>            <span class="comment">// If no quote found, this is not a string literal, return as-is</span></div>
+<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span>            <span class="keywordflow">if</span> (!foundQuote)</div>
+<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span>            {</div>
+<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span>                <span class="keywordflow">return</span> s;</div>
+<div class="line"><a id="l00681" name="l00681"></a><span class="lineno">  681</span>            }</div>
+<div class="line"><a id="l00682" name="l00682"></a><span class="lineno">  682</span> </div>
+<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span>            <span class="comment">// Find the end of any prefix characters before the quote</span></div>
+<div class="line"><a id="l00684" name="l00684"></a><span class="lineno">  684</span>            <span class="keywordflow">while</span> (prefixEnd &lt; length)</div>
+<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span>            {</div>
+<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span>                <span class="keywordtype">char</span> c = s[prefixEnd];</div>
+<div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span>                <span class="keywordflow">if</span> (c == <span class="charliteral">&#39;&quot;&#39;</span> || c == <span class="charliteral">&#39;\&#39;&#39;</span> || c == <span class="charliteral">&#39;`&#39;</span>)</div>
+<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span>                {</div>
+<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span>                    <span class="comment">// Found the start of the actual string</span></div>
+<div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span>                }</div>
+<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span>                <span class="keywordflow">else</span> <span class="keywordflow">if</span> (<span class="keywordtype">char</span>.IsLetter(c) || c == <span class="charliteral">&#39;@&#39;</span> || c == <span class="charliteral">&#39;$&#39;</span>)</div>
+<div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span>                {</div>
+<div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span>                    <span class="comment">// This is likely a string prefix character</span></div>
+<div class="line"><a id="l00695" name="l00695"></a><span class="lineno">  695</span>                    prefixEnd++;</div>
+<div class="line"><a id="l00696" name="l00696"></a><span class="lineno">  696</span>                }</div>
+<div class="line"><a id="l00697" name="l00697"></a><span class="lineno">  697</span>                <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00698" name="l00698"></a><span class="lineno">  698</span>                {</div>
+<div class="line"><a id="l00699" name="l00699"></a><span class="lineno">  699</span>                    <span class="comment">// Not a recognized prefix character, stop looking</span></div>
+<div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span>                }</div>
+<div class="line"><a id="l00702" name="l00702"></a><span class="lineno">  702</span>            }</div>
+<div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span> </div>
+<div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>            <span class="comment">// If we found any prefix characters, remove them</span></div>
+<div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span>            <span class="keywordflow">if</span> (prefixEnd &gt; 0 &amp;&amp; prefixEnd &lt; length)</div>
+<div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span>            {</div>
+<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>                <span class="keywordflow">return</span> s.Substring(prefixEnd);</div>
+<div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span>            }</div>
+<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span> </div>
+<div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span>            <span class="keywordflow">return</span> s;</div>
+<div class="line"><a id="l00711" name="l00711"></a><span class="lineno">  711</span>        }</div>
 <div class="line"><a id="l00712" name="l00712"></a><span class="lineno">  712</span> </div>
-<div class="line"><a id="l00713" name="l00713"></a><span class="lineno">  713</span>            <span class="keywordflow">return</span> s;</div>
-<div class="line"><a id="l00714" name="l00714"></a><span class="lineno">  714</span>        }</div>
-<div class="line"><a id="l00715" name="l00715"></a><span class="lineno">  715</span> </div>
-<div class="line"><a id="l00716" name="l00716"></a><span class="lineno">  716</span>        <span class="keyword">private</span> <span class="keyword">static</span> <span class="keywordtype">string</span> UnescapeCommon(<span class="keywordtype">string</span> inner)</div>
-<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span>        {</div>
-<div class="line"><a id="l00718" name="l00718"></a><span class="lineno">  718</span>            <span class="keywordflow">if</span> (<span class="keywordtype">string</span>.IsNullOrEmpty(inner)) <span class="keywordflow">return</span> inner;</div>
-<div class="line"><a id="l00719" name="l00719"></a><span class="lineno">  719</span>            </div>
-<div class="line"><a id="l00720" name="l00720"></a><span class="lineno">  720</span>            var result = <span class="keyword">new</span> StringBuilder(inner.Length);</div>
-<div class="line"><a id="l00721" name="l00721"></a><span class="lineno">  721</span>            </div>
-<div class="line"><a id="l00722" name="l00722"></a><span class="lineno">  722</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; inner.Length; i++)</div>
-<div class="line"><a id="l00723" name="l00723"></a><span class="lineno">  723</span>            {</div>
-<div class="line"><a id="l00724" name="l00724"></a><span class="lineno">  724</span>                <span class="keywordflow">if</span> (inner[i] == <span class="charliteral">&#39;\\&#39;</span> &amp;&amp; i + 1 &lt; inner.Length)</div>
-<div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span>                {</div>
-<div class="line"><a id="l00726" name="l00726"></a><span class="lineno">  726</span>                    <span class="keywordtype">char</span> next = inner[i + 1];</div>
-<div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span>                    <span class="keywordflow">switch</span> (next)</div>
-<div class="line"><a id="l00728" name="l00728"></a><span class="lineno">  728</span>                    {</div>
-<div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span>                        <span class="keywordflow">case</span> <span class="charliteral">&#39;\\&#39;</span>:</div>
-<div class="line"><a id="l00730" name="l00730"></a><span class="lineno">  730</span>                            result.Append(<span class="charliteral">&#39;\\&#39;</span>);</div>
-<div class="line"><a id="l00731" name="l00731"></a><span class="lineno">  731</span>                            i++; <span class="comment">// Skip the next character</span></div>
-<div class="line"><a id="l00732" name="l00732"></a><span class="lineno">  732</span>                            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00733" name="l00733"></a><span class="lineno">  733</span>                        <span class="keywordflow">case</span> <span class="charliteral">&#39;&quot;&#39;</span>:</div>
-<div class="line"><a id="l00734" name="l00734"></a><span class="lineno">  734</span>                            result.Append(<span class="charliteral">&#39;&quot;&#39;</span>);</div>
-<div class="line"><a id="l00735" name="l00735"></a><span class="lineno">  735</span>                            i++; <span class="comment">// Skip the next character</span></div>
-<div class="line"><a id="l00736" name="l00736"></a><span class="lineno">  736</span>                            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00737" name="l00737"></a><span class="lineno">  737</span>                        <span class="keywordflow">case</span> <span class="charliteral">&#39;\&#39;&#39;</span>:</div>
-<div class="line"><a id="l00738" name="l00738"></a><span class="lineno">  738</span>                            result.Append(<span class="charliteral">&#39;\&#39;&#39;</span>);</div>
-<div class="line"><a id="l00739" name="l00739"></a><span class="lineno">  739</span>                            i++; <span class="comment">// Skip the next character</span></div>
-<div class="line"><a id="l00740" name="l00740"></a><span class="lineno">  740</span>                            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00741" name="l00741"></a><span class="lineno">  741</span>                        <span class="keywordflow">case</span> <span class="charliteral">&#39;n&#39;</span>:</div>
-<div class="line"><a id="l00742" name="l00742"></a><span class="lineno">  742</span>                            result.Append(<span class="charliteral">&#39;\n&#39;</span>);</div>
-<div class="line"><a id="l00743" name="l00743"></a><span class="lineno">  743</span>                            i++; <span class="comment">// Skip the next character</span></div>
-<div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span>                            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00745" name="l00745"></a><span class="lineno">  745</span>                        <span class="keywordflow">case</span> <span class="charliteral">&#39;r&#39;</span>:</div>
-<div class="line"><a id="l00746" name="l00746"></a><span class="lineno">  746</span>                            result.Append(<span class="charliteral">&#39;\r&#39;</span>);</div>
-<div class="line"><a id="l00747" name="l00747"></a><span class="lineno">  747</span>                            i++; <span class="comment">// Skip the next character</span></div>
-<div class="line"><a id="l00748" name="l00748"></a><span class="lineno">  748</span>                            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00749" name="l00749"></a><span class="lineno">  749</span>                        <span class="keywordflow">case</span> <span class="charliteral">&#39;t&#39;</span>:</div>
-<div class="line"><a id="l00750" name="l00750"></a><span class="lineno">  750</span>                            result.Append(<span class="charliteral">&#39;\t&#39;</span>);</div>
-<div class="line"><a id="l00751" name="l00751"></a><span class="lineno">  751</span>                            i++; <span class="comment">// Skip the next character</span></div>
-<div class="line"><a id="l00752" name="l00752"></a><span class="lineno">  752</span>                            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00753" name="l00753"></a><span class="lineno">  753</span>                        <span class="keywordflow">default</span>:</div>
-<div class="line"><a id="l00754" name="l00754"></a><span class="lineno">  754</span>                            <span class="comment">// For unknown escape sequences, keep the backslash</span></div>
-<div class="line"><a id="l00755" name="l00755"></a><span class="lineno">  755</span>                            result.Append(<span class="charliteral">&#39;\\&#39;</span>);</div>
-<div class="line"><a id="l00756" name="l00756"></a><span class="lineno">  756</span>                            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00757" name="l00757"></a><span class="lineno">  757</span>                    }</div>
-<div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span>                }</div>
-<div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span>                <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span>                {</div>
-<div class="line"><a id="l00761" name="l00761"></a><span class="lineno">  761</span>                    result.Append(inner[i]);</div>
-<div class="line"><a id="l00762" name="l00762"></a><span class="lineno">  762</span>                }</div>
-<div class="line"><a id="l00763" name="l00763"></a><span class="lineno">  763</span>            }</div>
-<div class="line"><a id="l00764" name="l00764"></a><span class="lineno">  764</span>            </div>
-<div class="line"><a id="l00765" name="l00765"></a><span class="lineno">  765</span>            <span class="keywordflow">return</span> result.ToString();</div>
-<div class="line"><a id="l00766" name="l00766"></a><span class="lineno">  766</span>        }</div>
-<div class="line"><a id="l00767" name="l00767"></a><span class="lineno">  767</span> </div>
-<div class="line"><a id="l00768" name="l00768"></a><span class="lineno">  768</span>        <span class="comment">// Helper types</span></div>
-<div class="line"><a id="l00769" name="l00769"></a><span class="lineno">  769</span>        <span class="keyword">private</span> sealed <span class="keyword">class </span>AttrData</div>
-<div class="line"><a id="l00770" name="l00770"></a><span class="lineno">  770</span>        {</div>
-<div class="line"><a id="l00771" name="l00771"></a><span class="lineno">  771</span>            <span class="keyword">public</span> <span class="keywordtype">string</span> Name = <span class="keywordtype">string</span>.Empty;</div>
-<div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span>            <span class="keyword">public</span> <span class="keywordtype">int</span> Line;</div>
-<div class="line"><a id="l00773" name="l00773"></a><span class="lineno">  773</span>            <span class="keyword">public</span> List&lt;(<span class="keywordtype">string</span> Key, <span class="keywordtype">string</span> Value)&gt; Args = <span class="keyword">new</span>();</div>
-<div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span>        }</div>
-<div class="line"><a id="l00775" name="l00775"></a><span class="lineno">  775</span> </div>
-<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span>        <span class="keyword">private</span> sealed <span class="keyword">class </span>NodeRefComparer : IEqualityComparer&lt;Node&gt;</div>
-<div class="line"><a id="l00777" name="l00777"></a><span class="lineno">  777</span>        {</div>
-<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>            <span class="comment">//public bool Equals(Node? x, Node? y) =&gt; ReferenceEquals(x, y);</span></div>
-<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span>            <span class="keyword">public</span> <span class="keywordtype">bool</span> Equals(Node? x, Node? y) =&gt; x.Id == y.Id;</div>
-<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span>            <span class="comment">//public int GetHashCode(Node obj) =&gt; obj.GetHashCode();</span></div>
-<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span>            <span class="keyword">public</span> <span class="keywordtype">int</span> GetHashCode(Node obj) =&gt; obj.Id.GetHashCode();</div>
-<div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span>        }</div>
-<div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span> </div>
-<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span><span class="preprocessor">        #region Config helpers</span></div>
-<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>        <span class="keyword">private</span> <span class="keywordtype">void</span> PopulateUTInfo(<span class="keywordtype">string</span> tableName, TomlTable root)</div>
-<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span>        {</div>
-<div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span>            <span class="keywordflow">if</span> (!root.ContainsKey(tableName))</div>
-<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span>                <span class="keywordflow">throw</span> <span class="keyword">new</span> Exception($<span class="stringliteral">&quot;A required table \&quot;{tableName}\&quot; is missing from the {name}.toml configuration file. Cannot continue.&quot;</span>);</div>
-<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span> </div>
-<div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span>            var table = (TomlTable)root[tableName];</div>
-<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span>            var info = <span class="keyword">new</span> UTInformation();</div>
-<div class="line"><a id="l00792" name="l00792"></a><span class="lineno">  792</span>            <span class="keywordflow">try</span> { info.FromToml(table); }</div>
-<div class="line"><a id="l00793" name="l00793"></a><span class="lineno">  793</span>            <span class="keywordflow">catch</span> (Exception e) { <span class="keywordflow">throw</span> <span class="keyword">new</span> Exception($<span class="stringliteral">&quot;{e.Message}\&quot;{tableName}\&quot;&quot;</span>); }</div>
-<div class="line"><a id="l00794" name="l00794"></a><span class="lineno">  794</span>            information[tableName] = info;</div>
-<div class="line"><a id="l00795" name="l00795"></a><span class="lineno">  795</span>        }</div>
-<div class="line"><a id="l00796" name="l00796"></a><span class="lineno">  796</span><span class="preprocessor">        #endregion</span></div>
-<div class="line"><a id="l00797" name="l00797"></a><span class="lineno">  797</span>    }</div>
-<div class="line"><a id="l00798" name="l00798"></a><span class="lineno">  798</span>}</div>
-<div class="ttc" id="aRoboClerkTextCore_8cs_html_aabb8d0da9ec8bd3fe63513ef30085e94"><div class="ttname"><a href="RoboClerkTextCore_8cs.html#aabb8d0da9ec8bd3fe63513ef30085e94">IConfiguration</a></div><div class="ttdeci">RoboClerk.Core.Configuration.IConfiguration IConfiguration</div><div class="ttdef"><b>Definition:</b> <a href="RoboClerkTextCore_8cs_source.html#l00012">RoboClerkTextCore.cs:12</a></div></div>
+<div class="line"><a id="l00713" name="l00713"></a><span class="lineno">  713</span>        <span class="keyword">private</span> <span class="keyword">static</span> <span class="keywordtype">string</span> UnescapeCommon(<span class="keywordtype">string</span> inner)</div>
+<div class="line"><a id="l00714" name="l00714"></a><span class="lineno">  714</span>        {</div>
+<div class="line"><a id="l00715" name="l00715"></a><span class="lineno">  715</span>            <span class="keywordflow">if</span> (<span class="keywordtype">string</span>.IsNullOrEmpty(inner)) <span class="keywordflow">return</span> inner;</div>
+<div class="line"><a id="l00716" name="l00716"></a><span class="lineno">  716</span>            </div>
+<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span>            var result = <span class="keyword">new</span> StringBuilder(inner.Length);</div>
+<div class="line"><a id="l00718" name="l00718"></a><span class="lineno">  718</span>            </div>
+<div class="line"><a id="l00719" name="l00719"></a><span class="lineno">  719</span>            <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; inner.Length; i++)</div>
+<div class="line"><a id="l00720" name="l00720"></a><span class="lineno">  720</span>            {</div>
+<div class="line"><a id="l00721" name="l00721"></a><span class="lineno">  721</span>                <span class="keywordflow">if</span> (inner[i] == <span class="charliteral">&#39;\\&#39;</span> &amp;&amp; i + 1 &lt; inner.Length)</div>
+<div class="line"><a id="l00722" name="l00722"></a><span class="lineno">  722</span>                {</div>
+<div class="line"><a id="l00723" name="l00723"></a><span class="lineno">  723</span>                    <span class="keywordtype">char</span> next = inner[i + 1];</div>
+<div class="line"><a id="l00724" name="l00724"></a><span class="lineno">  724</span>                    <span class="keywordflow">switch</span> (next)</div>
+<div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span>                    {</div>
+<div class="line"><a id="l00726" name="l00726"></a><span class="lineno">  726</span>                        <span class="keywordflow">case</span> <span class="charliteral">&#39;\\&#39;</span>:</div>
+<div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span>                            result.Append(<span class="charliteral">&#39;\\&#39;</span>);</div>
+<div class="line"><a id="l00728" name="l00728"></a><span class="lineno">  728</span>                            i++; <span class="comment">// Skip the next character</span></div>
+<div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span>                            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00730" name="l00730"></a><span class="lineno">  730</span>                        <span class="keywordflow">case</span> <span class="charliteral">&#39;&quot;&#39;</span>:</div>
+<div class="line"><a id="l00731" name="l00731"></a><span class="lineno">  731</span>                            result.Append(<span class="charliteral">&#39;&quot;&#39;</span>);</div>
+<div class="line"><a id="l00732" name="l00732"></a><span class="lineno">  732</span>                            i++; <span class="comment">// Skip the next character</span></div>
+<div class="line"><a id="l00733" name="l00733"></a><span class="lineno">  733</span>                            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00734" name="l00734"></a><span class="lineno">  734</span>                        <span class="keywordflow">case</span> <span class="charliteral">&#39;\&#39;&#39;</span>:</div>
+<div class="line"><a id="l00735" name="l00735"></a><span class="lineno">  735</span>                            result.Append(<span class="charliteral">&#39;\&#39;&#39;</span>);</div>
+<div class="line"><a id="l00736" name="l00736"></a><span class="lineno">  736</span>                            i++; <span class="comment">// Skip the next character</span></div>
+<div class="line"><a id="l00737" name="l00737"></a><span class="lineno">  737</span>                            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00738" name="l00738"></a><span class="lineno">  738</span>                        <span class="keywordflow">case</span> <span class="charliteral">&#39;n&#39;</span>:</div>
+<div class="line"><a id="l00739" name="l00739"></a><span class="lineno">  739</span>                            result.Append(<span class="charliteral">&#39;\n&#39;</span>);</div>
+<div class="line"><a id="l00740" name="l00740"></a><span class="lineno">  740</span>                            i++; <span class="comment">// Skip the next character</span></div>
+<div class="line"><a id="l00741" name="l00741"></a><span class="lineno">  741</span>                            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00742" name="l00742"></a><span class="lineno">  742</span>                        <span class="keywordflow">case</span> <span class="charliteral">&#39;r&#39;</span>:</div>
+<div class="line"><a id="l00743" name="l00743"></a><span class="lineno">  743</span>                            result.Append(<span class="charliteral">&#39;\r&#39;</span>);</div>
+<div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span>                            i++; <span class="comment">// Skip the next character</span></div>
+<div class="line"><a id="l00745" name="l00745"></a><span class="lineno">  745</span>                            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00746" name="l00746"></a><span class="lineno">  746</span>                        <span class="keywordflow">case</span> <span class="charliteral">&#39;t&#39;</span>:</div>
+<div class="line"><a id="l00747" name="l00747"></a><span class="lineno">  747</span>                            result.Append(<span class="charliteral">&#39;\t&#39;</span>);</div>
+<div class="line"><a id="l00748" name="l00748"></a><span class="lineno">  748</span>                            i++; <span class="comment">// Skip the next character</span></div>
+<div class="line"><a id="l00749" name="l00749"></a><span class="lineno">  749</span>                            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00750" name="l00750"></a><span class="lineno">  750</span>                        <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00751" name="l00751"></a><span class="lineno">  751</span>                            <span class="comment">// For unknown escape sequences, keep the backslash</span></div>
+<div class="line"><a id="l00752" name="l00752"></a><span class="lineno">  752</span>                            result.Append(<span class="charliteral">&#39;\\&#39;</span>);</div>
+<div class="line"><a id="l00753" name="l00753"></a><span class="lineno">  753</span>                            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00754" name="l00754"></a><span class="lineno">  754</span>                    }</div>
+<div class="line"><a id="l00755" name="l00755"></a><span class="lineno">  755</span>                }</div>
+<div class="line"><a id="l00756" name="l00756"></a><span class="lineno">  756</span>                <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00757" name="l00757"></a><span class="lineno">  757</span>                {</div>
+<div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span>                    result.Append(inner[i]);</div>
+<div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span>                }</div>
+<div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span>            }</div>
+<div class="line"><a id="l00761" name="l00761"></a><span class="lineno">  761</span>            </div>
+<div class="line"><a id="l00762" name="l00762"></a><span class="lineno">  762</span>            <span class="keywordflow">return</span> result.ToString();</div>
+<div class="line"><a id="l00763" name="l00763"></a><span class="lineno">  763</span>        }</div>
+<div class="line"><a id="l00764" name="l00764"></a><span class="lineno">  764</span> </div>
+<div class="line"><a id="l00765" name="l00765"></a><span class="lineno">  765</span>        <span class="comment">// Helper types</span></div>
+<div class="line"><a id="l00766" name="l00766"></a><span class="lineno">  766</span>        <span class="keyword">private</span> sealed <span class="keyword">class </span>AttrData</div>
+<div class="line"><a id="l00767" name="l00767"></a><span class="lineno">  767</span>        {</div>
+<div class="line"><a id="l00768" name="l00768"></a><span class="lineno">  768</span>            <span class="keyword">public</span> <span class="keywordtype">string</span> Name = <span class="keywordtype">string</span>.Empty;</div>
+<div class="line"><a id="l00769" name="l00769"></a><span class="lineno">  769</span>            <span class="keyword">public</span> <span class="keywordtype">int</span> Line;</div>
+<div class="line"><a id="l00770" name="l00770"></a><span class="lineno">  770</span>            <span class="keyword">public</span> List&lt;(<span class="keywordtype">string</span> Key, <span class="keywordtype">string</span> Value)&gt; Args = <span class="keyword">new</span>();</div>
+<div class="line"><a id="l00771" name="l00771"></a><span class="lineno">  771</span>        }</div>
+<div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span> </div>
+<div class="line"><a id="l00773" name="l00773"></a><span class="lineno">  773</span>        <span class="keyword">private</span> sealed <span class="keyword">class </span>NodeRefComparer : IEqualityComparer&lt;Node&gt;</div>
+<div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span>        {</div>
+<div class="line"><a id="l00775" name="l00775"></a><span class="lineno">  775</span>            <span class="comment">//public bool Equals(Node? x, Node? y) =&gt; ReferenceEquals(x, y);</span></div>
+<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span>            <span class="keyword">public</span> <span class="keywordtype">bool</span> Equals(Node? x, Node? y) =&gt; x.Id == y.Id;</div>
+<div class="line"><a id="l00777" name="l00777"></a><span class="lineno">  777</span>            <span class="comment">//public int GetHashCode(Node obj) =&gt; obj.GetHashCode();</span></div>
+<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>            <span class="keyword">public</span> <span class="keywordtype">int</span> GetHashCode(Node obj) =&gt; obj.Id.GetHashCode();</div>
+<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span>        }</div>
+<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span> </div>
+<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span><span class="preprocessor">        #region Config helpers</span></div>
+<div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span>        <span class="keyword">private</span> <span class="keywordtype">void</span> PopulateUTInfo(<span class="keywordtype">string</span> tableName, TomlTable root)</div>
+<div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span>        {</div>
+<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span>            <span class="keywordflow">if</span> (!root.ContainsKey(tableName))</div>
+<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>                <span class="keywordflow">throw</span> <span class="keyword">new</span> Exception($<span class="stringliteral">&quot;A required table \&quot;{tableName}\&quot; is missing from the {name}.toml configuration file. Cannot continue.&quot;</span>);</div>
+<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span> </div>
+<div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span>            var table = (TomlTable)root[tableName];</div>
+<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span>            var info = <span class="keyword">new</span> UTInformation();</div>
+<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span>            <span class="keywordflow">try</span> { info.FromToml(table); }</div>
+<div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span>            <span class="keywordflow">catch</span> (Exception e) { <span class="keywordflow">throw</span> <span class="keyword">new</span> Exception($<span class="stringliteral">&quot;{e.Message}\&quot;{tableName}\&quot;&quot;</span>); }</div>
+<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span>            information[tableName] = info;</div>
+<div class="line"><a id="l00792" name="l00792"></a><span class="lineno">  792</span>        }</div>
+<div class="line"><a id="l00793" name="l00793"></a><span class="lineno">  793</span><span class="preprocessor">        #endregion</span></div>
+<div class="line"><a id="l00794" name="l00794"></a><span class="lineno">  794</span>    }</div>
+<div class="line"><a id="l00795" name="l00795"></a><span class="lineno">  795</span>}</div>
+<div class="ttc" id="aRoboClerkTextCore_8cs_html_aabb8d0da9ec8bd3fe63513ef30085e94"><div class="ttname"><a href="RoboClerkTextCore_8cs.html#aabb8d0da9ec8bd3fe63513ef30085e94">IConfiguration</a></div><div class="ttdeci">RoboClerk.Core.Configuration.IConfiguration IConfiguration</div><div class="ttdef"><b>Definition:</b> <a href="RoboClerkTextCore_8cs_source.html#l00010">RoboClerkTextCore.cs:10</a></div></div>
 <div class="ttc" id="aclassRoboClerk_1_1AnnotatedUnitTests_1_1AnnotatedUnitTestPlugin_html"><div class="ttname"><a href="classRoboClerk_1_1AnnotatedUnitTests_1_1AnnotatedUnitTestPlugin.html">RoboClerk.AnnotatedUnitTests.AnnotatedUnitTestPlugin</a></div><div class="ttdoc">Annotated Unit Test plugin with Tree‑sitter only multi-language support (C#, Java,...</div><div class="ttdef"><b>Definition:</b> <a href="AnnotatedUnitTestsPlugin_8cs_source.html#l00018">AnnotatedUnitTestsPlugin.cs:19</a></div></div>
 <div class="ttc" id="aclassRoboClerk_1_1AnnotatedUnitTests_1_1AnnotatedUnitTestPlugin_html_a3f03e1da75f977b67ab383ce5fff2231"><div class="ttname"><a href="classRoboClerk_1_1AnnotatedUnitTests_1_1AnnotatedUnitTestPlugin.html#a3f03e1da75f977b67ab383ce5fff2231">RoboClerk.AnnotatedUnitTests.AnnotatedUnitTestPlugin.RefreshItems</a></div><div class="ttdeci">override void RefreshItems()</div><div class="ttdef"><b>Definition:</b> <a href="AnnotatedUnitTestsPlugin_8cs_source.html#l00067">AnnotatedUnitTestsPlugin.cs:67</a></div></div>
 <div class="ttc" id="aclassRoboClerk_1_1AnnotatedUnitTests_1_1AnnotatedUnitTestPlugin_html_ab8c1501dc1fd80ae65900891ff29e36c"><div class="ttname"><a href="classRoboClerk_1_1AnnotatedUnitTests_1_1AnnotatedUnitTestPlugin.html#ab8c1501dc1fd80ae65900891ff29e36c">RoboClerk.AnnotatedUnitTests.AnnotatedUnitTestPlugin.AnnotatedUnitTestPlugin</a></div><div class="ttdeci">AnnotatedUnitTestPlugin(IFileProviderPlugin fileSystem)</div><div class="ttdef"><b>Definition:</b> <a href="AnnotatedUnitTestsPlugin_8cs_source.html#l00025">AnnotatedUnitTestsPlugin.cs:25</a></div></div>
