@@ -162,7 +162,7 @@ $(document).ready(function(){initNavTree('RedmineSLMSPlugin_8Preview_8cs_source.
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                <span class="keywordtype">string</span> status = ex.StatusCode.HasValue ? $<span class="stringliteral">&quot; (HTTP {(int)ex.StatusCode.Value})&quot;</span> : <span class="keywordtype">string</span>.Empty;</div>
 <div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                preview.Diagnostics.Add(<span class="keyword">new</span>(PreviewStatus.Error, $<span class="stringliteral">&quot;Request for Redmine issue {id} failed{status}. Check the connection and issue permissions.&quot;</span>));</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            }</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <span class="keywordflow">catch</span> (InvalidOperationException ex) when (ex.InnerException is HttpRequestException or TimeoutException)</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            <span class="keywordflow">catch</span> (InvalidOperationException ex) when (ex.InnerException is HttpRequestException or HttpIOException or TimeoutException)</div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            {</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                preview.Diagnostics.Add(<span class="keyword">new</span>(PreviewStatus.Error, ex.Message));</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            }</div>
